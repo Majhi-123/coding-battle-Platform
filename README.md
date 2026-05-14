@@ -17,11 +17,6 @@ A real-time multiplayer coding battle platform with live coding duels, matchmaki
 - **Authentication**: JWT with bcrypt password hashing
 - **Deployment**: Docker Compose for local development
 
-## Prerequisites
-
-- Node.js 16+
-- Docker & Docker Compose (for PostgreSQL and Redis)
-- npm or yarn
 
 ## Setup
 
@@ -163,26 +158,7 @@ docker exec -it multicoding_redis redis-cli
 docker exec -it multicoding_postgres psql -U user -d coding_battle
 ```
 
-## Scaling Notes
 
-- **Horizontal Scaling**: Redis session storage allows multiple server instances
-- **Load Balancing**: Use Redis pub/sub for cross-server messaging
-- **Database**: Connection pooling configured with 20 connections
-- **Cache Strategy**: 5-min user stats, 1-min leaderboards, 30-sec contests
-
-## Common Issues
-
-### Can't connect to database
-- Ensure Docker containers are running: `docker-compose ps`
-- Check DATABASE_URL in .env
-- Run db_schema.sql: `docker exec -i multicoding_postgres psql -U user -d coding_battle < db_schema.sql`
-
-### WebSocket connection failed
-- Ensure backend is running on port 3000
-- Check CLIENT_URL in .env matches your frontend
-
-### Password hash errors
-- Ensure bcryptjs is installed: `npm install bcryptjs`
 
 ## Performance Optimization
 
